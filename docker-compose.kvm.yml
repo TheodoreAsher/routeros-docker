@@ -1,0 +1,7 @@
+# Optional override when the host has /dev/kvm (faster than QEMU TCG).
+# Usage:
+#   docker compose -f docker-compose.yml -f docker-compose.kvm.yml up -d
+services:
+  routeros:
+    devices:
+      - /dev/kvm

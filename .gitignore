@@ -1,0 +1,4 @@
+.env
+routeros_data/
+.idea/
+*.iml

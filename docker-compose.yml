@@ -1,0 +1,30 @@
+# Two networks: eth0 for host port mapping (SSH/telnet/API),
+# eth1 bridged so the CHR guest can reach other containers on routeros_net.
+services:
+  routeros:
+    image: ${ROUTEROS_IMAGE}
+    container_name: ${CONTAINER_NAME}
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun
+      # KVM is optional: use `docker compose -f docker-compose.yml -f docker-compose.kvm.yml up -d`
+      # when /dev/kvm exists (much faster). Without it, QEMU uses software emulation.
+    ports:
+      - "${SSH_PORT}:22"
+      - "${TELNET_PORT}:23"
+      - "${HTTP_PORT}:80"
+      - "${WINBOX_PORT}:8291"
+      - "${API_PORT}:8728"
+      - "${API_SSL_PORT}:8729"
+      - "${VNC_PORT}:5900"
+    volumes:
+      - ${DATA_DIR}:/data
+    networks:
+      - default
+      - routeros_net
+
+networks:
+  routeros_net:
+    driver: bridge
